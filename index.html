@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Generador de Negativa y Rectificativa</title>
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            margin: 30px;
+        }
+        label{
+            display: block;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+        input{
+            width: 300px;
+            padding: 6px;
+        }
+        button{
+            margin-top: 20px;
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        .bloque{
+            margin-top: 20px;
+            padding: 10px;
+            border: 2px solid #444;
+            background: #f4f4f4;
+            white-space: pre-line;
+        }
+        .titulo{
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Generador de Negativa y Rectificativa</h2>
+
+<form id="formulario">
+    <label>Factura</label>
+    <input type="text" id="factura">
+
+    <label>Fecha de facturación</label>
+    <input type="text" id="fecha">
+
+    <label>Pedido de ventas</label>
+    <input type="text" id="pedido">
+
+    <label>Importe</label>
+    <input type="text" id="importe">
+
+    <label>Cuenta del cliente vieja</label>
+    <input type="text" id="cuentaVieja">
+
+    <label>Nueva cuenta del cliente</label>
+    <input type="text" id="cuentaNueva">
+<br>
+    <button type="button" onclick="procesar()">Procesar</button>
+</form>
+
+<div id="resultado"></div>
+
+<script>
+function procesar() {
+
+    const factura = document.getElementById("factura").value;
+    const fecha = document.getElementById("fecha").value;
+    const pedido = document.getElementById("pedido").value;
+    const importe = document.getElementById("importe").value;
+    const cuentaVieja = document.getElementById("cuentaVieja").value;
+    const cuentaNueva = document.getElementById("cuentaNueva").value;
+
+    const negativa = 
+`Cuenta del cliente vieja: ${cuentaVieja}
+ANUL FRA ${factura} ${fecha} POR MOTIVO: Modificación de datos de factura
+555000
+VNAL
+NORM
+-1
+${importe}`;
+
+    const rectificativa = 
+`Nueva cuenta del cliente: ${cuentaNueva}
+FRA PEDIDO ${pedido} SUSTITUYE FRA ${factura} ${fecha} POR MOTIVO: Modificación de datos de factura
+555000
+VNAL
+NORM
+1
+${importe}`;
+
+    document.getElementById("resultado").innerHTML = `
+        <div class="bloque">
+            [NEGATIVA]<br>
+            ${negativa.replace(/\n/g, "<br>")}
+        </div>
+        <div class="bloque">
+            [RECTIFICATIVA]<br>
+            ${rectificativa.replace(/\n/g, "<br>")}
+        </div>
+    `;
+}
+</script>
+
+</body>
+</html>
